@@ -1,0 +1,267 @@
+.hero {
+  width: 100%;
+}
+
+.homeContainer {
+  display: grid;
+  grid-template-areas:
+    "availability square"
+    "heading square"
+    "buttons square"
+    "details square";
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  align-items: center;
+  column-gap: 48px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.availability {
+  grid-area: availability;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 20px 0 30px;
+  padding: 10px 15px;
+  border-radius: 30px;
+  background-color: #e8f8f5;
+  color: #15803d;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.availabilityIndicator {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #15803d;
+}
+
+.headCard {
+  grid-area: heading;
+  max-width: 650px;
+}
+
+.headCard h1 {
+  max-width: 550px;
+  margin: 0 0 25px;
+  color: #182136;
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -2.5px;
+}
+
+.headCard h1 > span {
+  display: block;
+}
+
+.highlight {
+  color: #16a34a;
+}
+
+.headCard p {
+  max-width: 600px;
+  margin: 0 0 30px;
+  color: #64748b;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.homeButtons {
+  grid-area: buttons;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.homeButtons button {
+  padding: 13px 18px;
+  border: 1px solid #182136;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryButton {
+  background-color: #182136;
+  color: #fff;
+}
+
+.secondaryButton {
+  background-color: transparent;
+  color: #182136;
+}
+
+.primaryButton:hover,
+.secondaryButton:hover {
+  opacity: 0.85;
+}
+
+.homeDetails {
+  grid-area: details;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 30px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.homeDetails span:not(:first-child)::before {
+  margin-right: 20px;
+  color: #64748b;
+  content: "•";
+}
+
+.square {
+  grid-area: square;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  padding: 24px;
+}
+
+.codeCard {
+  width: 100%;
+  max-width: 450px;
+  overflow: hidden;
+  border: 1px solid #d5dde8;
+  border-radius: 12px;
+  background-color: #182136;
+  box-shadow: 0 20px 45px rgb(24 33 54 / 18%);
+  color: #e2e8f0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+}
+
+.codeHeader {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgb(226 232 240 / 15%);
+}
+
+.codeDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.red {
+  background-color: #f87171;
+}
+
+.yellow {
+  background-color: #facc15;
+}
+
+.green {
+  background-color: #4ade80;
+}
+
+.developerTitle {
+  margin-left: 8px;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.codeLanguage {
+  margin-left: auto;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.codeContent {
+  padding: 16px 20px;
+  line-height: 1.8;
+}
+
+.codeContent p {
+  margin: 0;
+}
+
+.indent {
+  padding-left: 20px;
+}
+
+.indent2 {
+  padding-left: 40px;
+}
+
+.codeBlue {
+  color: #7dd3fc;
+}
+
+.codeGreen {
+  color: #86efac;
+}
+
+.codeViolet {
+  color: #c4b5fd;
+}
+
+@media (max-width: 900px) {
+  .homeContainer {
+    grid-template-areas:
+      "availability"
+      "heading"
+      "buttons"
+      "details"
+      "square";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 60px 24px;
+  }
+
+  .availability {
+    margin: 0 0 8px;
+  }
+
+  .headCard h1 {
+    font-size: 48px;
+    letter-spacing: -1.5px;
+  }
+
+  .headCard p {
+    font-size: 18px;
+  }
+
+  .homeDetails {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .homeContainer {
+    padding: 44px 20px;
+  }
+
+  .headCard h1 {
+    font-size: 40px;
+  }
+
+  .headCard p {
+    font-size: 16px;
+  }
+
+  .square {
+    min-height: 300px;
+    padding: 16px;
+  }
+
+  .codeContent {
+    padding: 14px;
+    font-size: 11px;
+  }
+}

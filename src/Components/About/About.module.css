@@ -1,0 +1,106 @@
+.about {
+    width:100%;
+    min-height: 266px;
+    padding: 30px 0;
+    background-color: #EEF2F6;
+    box-sizing:border-box;
+    border: 1px solid #DFE5EC;
+
+}
+.aboutContainer {
+  max-width: 1315px;
+  height: 730px;
+  /* border: 3px solid green; */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 equal-width columns */
+  grid-template-rows: repeat(2, minmax(0, 1fr));    /* 2 equal-height rows (replaces 0fr) */
+  row-gap: 100px;
+  column-gap: 75px;
+}
+
+/* Option A: Target the 3rd child automatically without extra classes */
+.aboutContainer > :nth-child(3) {
+  grid-column: 1 / -1; /* Spans the entire 2nd row */
+}
+
+/* Option B: Or apply this class directly to your 3rd JSX element */
+.fullRow {
+  grid-column: 1 / -1;
+}
+
+.aboutLeft {
+    width: 530px;
+    height: 266px;
+    padding: 60px;
+    /* border: 3px solid blue; */
+}
+
+.aboutRight {
+    width:530px;
+    height:266px;
+    padding:60px;
+    /* border: 3px solid rgb(17, 128, 0); */
+}
+.label {
+    color: hsl(144, 52%, 30%);
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+.description {
+  max-width: 380px;
+  color: #050505;
+  font-size: 44px;
+  line-height: 1.8;
+
+}
+
+.right h3 {
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+.right p {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+
+.link {
+    color:#16a34a;
+}
+.cardContainer {
+    width: 1160px;
+    height:130px;
+    margin: 0 140px 0 140px;
+    border: 1px solid #DFE5EC;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: 1fr;  
+    display: grid;
+    background-color: #fff;
+    border-radius: 12px;
+    
+}
+.cardDetails {
+    min-width: 0;
+    height: 128px;
+    padding: 28px;
+    border-right: 1px solid #e2e8f0e3;
+    box-sizing: border-box;
+}
+
+.strongDetails {
+    display: block;
+    color: #0f766e;
+    font-weight: 700;
+    font-size: 30px;
+}
+.details {
+    display: block;
+    color: #64748b;
+    font-size: 15px;
+    font-weight: 500;
+}

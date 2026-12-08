@@ -1,0 +1,144 @@
+
+.skills {
+  width: min(100%, 900px);
+  min-height: 670px;
+  margin: 0 auto;
+  padding: 90px 0;
+  box-sizing: border-box;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.container {
+  width: 100%;
+}
+
+.skillsTop {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: end;
+  column-gap: 40px;
+  margin-bottom: 36px;
+  border: none;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  color: #29956a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.headingDes {
+  max-width: 430px;
+  margin: 12px 0 0;
+  color: #182136;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+.paragraph {
+  margin: 0 0 2px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.skillsBottom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  border: none;
+}
+
+.skillsBox {
+  min-height: 168px;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.skillsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.skillsNumber {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.logoIcon {
+  color: #29956a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.title {
+  margin: 0 0 8px;
+  color: #182136;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.description {
+  margin: 0 0 18px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tool {
+  padding: 5px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  background-color: #f8fafc;
+  color: #64748b;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+@media (max-width: 700px) {
+  .skills {
+    min-height: 0;
+    padding: 64px 24px;
+  }
+
+  .skillsTop {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+
+  .headingDes {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills {
+    padding: 52px 20px;
+  }
+
+  .skillsBottom {
+    grid-template-columns: 1fr;
+  }
+}

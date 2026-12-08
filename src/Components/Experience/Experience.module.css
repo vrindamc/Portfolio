@@ -1,0 +1,389 @@
+
+/* =====================================
+   MAIN SECTION
+===================================== */
+
+.experience {
+  width: 100%;
+  min-height: 788px;
+  padding: 100px 0;
+  background-color: #172033;
+  box-sizing: border-box;
+}
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.container {
+  max-width: 1160px;
+  width: 90%;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 80px;
+  align-items: start;
+
+  box-sizing: border-box;
+}
+
+/* =====================================
+   EXPERIENCE SECTION
+===================================== */
+
+.experienceContainer {
+  width: 100%;
+}
+
+/* Experience Heading */
+
+.heading {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #14b8a6;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.des {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 35px;
+}
+
+/* =====================================
+   EXPERIENCE TIMELINE
+===================================== */
+
+.experienceList {
+  position: relative;
+  padding-left: 25px;
+}
+
+/* Vertical Timeline */
+
+.experienceList::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  bottom: 5px;
+  width: 1px;
+  background-color: #475569;
+}
+
+/* Individual Experience */
+
+.experienceItem {
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 35px;
+}
+
+/* Timeline Circle */
+
+.experienceItem::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 4px;
+
+  width: 8px;
+  height: 8px;
+
+  border: 2px solid #14b8a6;
+  background-color: #172033;
+  border-radius: 50%;
+}
+
+/* Experience Time */
+
+.time {
+  display: block;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+/* Designation */
+
+.experienceItem h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+/* Company */
+
+.company {
+  font-size: 12px;
+  font-weight: 700;
+  color: #14b8a6;
+  margin: 0 0 12px;
+}
+
+/* Experience Description */
+
+.description {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #cbd5e1;
+  max-width: 600px;
+  margin: 0;
+}
+
+/* =====================================
+   EDUCATION SECTION
+===================================== */
+
+.educationContainer {
+  width: 100%;
+}
+
+/* Education Heading */
+
+.eduHeading {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #14b8a6;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.eduDes {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 35px;
+}
+
+/* =====================================
+   EDUCATION LIST
+===================================== */
+
+.educationList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Individual Education Card */
+
+.educationItem {
+  position: relative;
+  width: 100%;
+  padding: 20px;
+
+  background-color: #1e2b43;
+  border: 1px solid #334155;
+  border-radius: 10px;
+
+  box-sizing: border-box;
+
+  transition: transform 0.3s ease,
+              border-color 0.3s ease,
+              background-color 0.3s ease;
+}
+
+/* Education Card Hover */
+
+.educationItem:hover {
+  transform: translateY(-4px);
+  border-color: #14b8a6;
+  background-color: #22314b;
+}
+
+/* =====================================
+   DEGREE BADGE
+===================================== */
+
+.degreeBadge {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #293c59;
+  color: #14b8a6;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* =====================================
+   EDUCATION YEAR
+===================================== */
+
+.educationYear {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+/* Degree Name */
+
+.educationItem h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+/* Institution */
+
+.place {
+  font-size: 12px;
+  font-weight: 700;
+  color: #14b8a6;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+/* Education Description */
+
+.educationItem .description {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+/* Education Score */
+
+.score {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 10px;
+
+  background-color: #293c59;
+  color: #14b8a6;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  border-radius: 5px;
+}
+
+/* =====================================
+   ALWAYS LEARNING CARD
+===================================== */
+
+.footerDetails {
+  width: 100%;
+  min-height: 115px;
+
+  margin-top: 12px;
+  padding: 20px;
+
+  background-color: transparent;
+  border: 1px solid #334155;
+  border-radius: 10px;
+
+  box-sizing: border-box;
+
+  transition: border-color 0.3s ease;
+}
+
+.footerDetails:hover {
+  border-color: #14b8a6;
+}
+
+/* Always Learning Heading */
+
+.learning {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #14b8a6;
+
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  margin-bottom: 12px;
+}
+
+/* Always Learning Description */
+
+.lastDes {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+  }
+
+  .des,
+  .eduDes {
+    font-size: 28px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .experience {
+    padding: 70px 0;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .des,
+  .eduDes {
+    font-size: 28px;
+  }
+
+  .experienceItem h3 {
+    font-size: 18px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 480px) {
+  .container {
+    width: 92%;
+  }
+
+  .educationItem {
+    padding: 16px;
+  }
+
+  .experienceItem h3,
+  .educationItem h3 {
+    font-size: 17px;
+  }
+
+  .footerDetails {
+    padding: 16px;
+  }
+}

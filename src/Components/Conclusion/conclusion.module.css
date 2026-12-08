@@ -1,0 +1,156 @@
+
+.conclusion {
+  width: 100%;
+  /* background: #ffffff; */
+  padding: 110px 0 40px;
+  color: #192238;
+  background-color: #ffffff;
+  
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.heading {
+  max-width: 700px;
+}
+
+.heading span {
+  display: block;
+  color: #07877d;
+  font-size: 11px;
+  /* font-weight: 600; */
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.heading h2 {
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -3px;
+  color: #192238;
+  margin: 0;
+  max-width: 700px;
+}
+
+.button {
+  min-width: 318px;
+  padding: 23px 25px;
+  background: #07877d;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.button span {
+  font-size: 22px;
+  transition: transform 0.3s ease;
+}
+
+.button:hover {
+  background: #066e66;
+  transform: translateY(-3px);
+}
+
+.button:hover span {
+  transform: translate(3px, -3px);
+}
+
+.end {
+  max-width: 1080px;
+  margin: 95px auto 0;
+  padding-top: 35px;
+  border-top: 1px solid #e6e9ee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.end p {
+  color: #8290a5;
+  font-size: 10px;
+  font-family: monospace;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.socialLink a {
+  color: #8290a5;
+  font-size: 10px;
+  font-family: monospace;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.socialLink a:hover {
+  color: #07877d;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .conclusion {
+    padding: 75px 24px 30px;
+  }
+
+  .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 35px;
+  }
+
+  .heading h2 {
+    font-size: 46px;
+    letter-spacing: -2px;
+  }
+
+  .button {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .end {
+    margin-top: 65px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .socialLink {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heading h2 {
+    font-size: 38px;
+  }
+
+  .heading span {
+    font-size: 10px;
+  }
+}
