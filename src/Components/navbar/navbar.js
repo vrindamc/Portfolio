@@ -19,6 +19,7 @@ export default function Navbar() {
         </div>
 
         {/* Contact Button */}
+
         <a href="#contact" className={styles.talkButton}>
           Let's talk →
         </a>

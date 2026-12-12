@@ -1,13 +1,15 @@
 export const experience = [
   {
-    time: "May 2025 - Dec 2025",
+    startTime: "May 2025",
+    endTime: "Dec 2025",
     designation: "Talent Acquisition Consultant",
     company: "NextWave Disruptive Technologies",
     description:
       "Managed end-to-end recruitment, from candidate sourcing and screening to interview coordination and onboarding across IT, Non-IT, and BFSI domains.",
   },
   {
-    time: "May 2023 - Oct 2023",
+    startTime: "April 2023",
+    endTime: "October 2023",
     designation: "Education Counsellor",
     company: "StudWise Study Abroad Consultancy",
     description:
@@ -17,16 +19,18 @@ export const experience = [
 
 export const education = [
   {
-    degree: "Master of Computer Applications (MCA)",
-    year: "2022 - 2024",
+    qualification: "Master of Computer Applications (MCA)",
+    startTime: "Jan 2022",
+    endTime: "Jan 2024",
     institution: "Indira Gandhi National Open University (IGNOU)",
     place: "New Delhi",
     description:
       "Completed postgraduate studies in computer applications, focusing on software development and computer science.",
   },
   {
-    degree: "Bachelor of Computer Applications (BCA)",
-    year: "2019 - 2022",
+    qualification: "Bachelor of Computer Applications (BCA)",
+    startTime: "June 2018",
+    endTime: "April 2021",
     institution: "Calicut University",
     place: "Malappuram",
     description:

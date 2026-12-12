@@ -3,7 +3,7 @@ import { projects } from "../../data/projects";
 
 export default function Projects() {
   return (
-    <section className={styles.project} id="projects">
+    <section id="work" className={styles.project}>
       <div className={styles.projectContainer}>
         {/* Heading */}
         <div className={styles.projectsHeading}>

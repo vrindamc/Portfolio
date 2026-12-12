@@ -6,21 +6,29 @@ export const hero = {
     working: "Currently working",
   },
 
-  heading: ["I build reliable", "software for", "real", "people"],
+  // Other existing data
 
   description:
     "Fullstack software developer focused on creating thoughtful, scalable products from idea to deployment.",
 
-  buttons: {
-    primary: "View my work",
-    secondary: "Get in touch",
-  },
+  // buttons: {
+  //   primary: "View my work",
+  //   secondary: "Get in touch",
+  // },
 
-  details: [
-    "Based in India",
-    "1.5 years of experience",
-    "Available World Wide",
-  ],
+  // details: [
+  //   {
+  //     label: "country",
+  //     value: "India",
+  //   },
+  //   {
+  //     label: "Experience",
+  //     value: "1.5 years",
+  //   },
+  // ],
+  country: "Based in India",
+  experience: "1.5 years experience",
+  available: "Available  worldWide",
 
   // Developer Code Box
   developer: {

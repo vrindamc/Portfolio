@@ -1,29 +1,35 @@
+// "use client";
+
+// import { useState } from "react";
 import styles from "./hero.module.css";
 import { hero } from "../../data/hero";
 
 export default function Hero() {
-  return (
-    <section className={styles.hero}>
-      <div className={styles.homeContainer}>
-        {/* Availability */}
-        <div className={styles.availability}>
-          <span className={styles.availabilityIndicator}></span>
-          {hero.isAvailable
-            ? hero.availability.available
-            : hero.availability.working}
-        </div>
+  // const [isAvailable] = useState(hero.isAvailable);
 
+  return (
+    <section id="hero" className={styles.hero}>
+      <div className={styles.homeContainer}>
+        {/* Availability Dropdown */}
+        {/* Availability Dropdown */}
+        <div className={styles.availability}>
+          <span
+            className={`${styles.availabilityIndicator} ${
+              hero.isAvailable ? styles.active : styles.inActive
+            }`}
+          ></span>
+
+          <span className={styles.availabilityText}>
+            {hero.isAvailable
+              ? hero.availability.available
+              : hero.availability.working}
+          </span>
+        </div>
         {/* Heading and Description */}
         <div className={styles.headCard}>
-          <h1>
-            <span>{hero.heading[0]}</span>
-
-            <span>
-              {hero.heading[1]}{" "}
-              <span className={styles.highlight}>{hero.heading[2]}</span>
-            </span>
-
-            <span className={styles.highlight}>{hero.heading[3]}</span>
+          <h1 className={styles.heading}>
+            I build reliable software of
+            <span className={styles.highlight}> real people</span>
           </h1>
 
           <p>{hero.description}</p>
@@ -31,20 +37,23 @@ export default function Hero() {
 
         {/* Buttons */}
         <div className={styles.homeButtons}>
-          <button className={styles.primaryButton}>
-            {hero.buttons.primary} →
-          </button>
+          <a href="#work" className={styles.primaryButton}>
+            View my Work
+          </a>
 
-          <button className={styles.secondaryButton}>
-            {hero.buttons.secondary}
-          </button>
+          <a href="#contact" className={styles.secondaryButton}>
+            Get in touch
+          </a>
         </div>
 
         {/* Details */}
         <div className={styles.homeDetails}>
-          {hero.details.map((item, index) => (
-            <span key={index}>{item}</span>
-          ))}
+          <ul className={styles.homeDetails}>
+            <li className={styles.detailItem}>{hero.country}</li>
+
+            <li className={styles.detailItem}>{hero.experience}</li>
+            <li className={styles.detailItem}>{hero.available}</li>
+          </ul>
         </div>
 
         {/* Code Box */}

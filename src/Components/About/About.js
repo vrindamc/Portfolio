@@ -3,7 +3,7 @@ import { about } from "@/data/about";
 
 export default function About() {
   return (
-    <section className={styles.about}>
+    <section id="about" className={styles.about}>
       {/* About Container */}
       <div className={styles.aboutContainer}>
         {/* About Left Section */}
@@ -11,18 +11,19 @@ export default function About() {
           <span className={styles.label}>{about.label}</span>
 
           <h2 className={styles.description}>
-            <span>{about.description[0]}</span>
-            <span>{about.description[1]}</span>
+            <span>{about.heading}</span>
           </h2>
         </div>
 
         {/* About Right Section */}
         <div className={styles.aboutRight}>
-          <h3>{about.introduction}</h3>
-
-          {about.paragraphs.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
+          <h3>{about.description}</h3>
+          <div className={styles.paragraph1}>
+            <h3>{about.paragraph1}</h3>
+          </div>
+          <div className={styles.paragraph1}>
+            <h3>{about.paragraph2}</h3>
+          </div>
 
           <a href={about.link.href} className={styles.link}>
             {about.link.text} <span>→</span>

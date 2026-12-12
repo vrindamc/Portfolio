@@ -3,7 +3,7 @@ import { skillGroups } from "../../data/skills";
 
 export default function Skill() {
   return (
-    <section className={styles.skills}>
+    <section id="skills" className={styles.skills}>
       <div className={styles.container}>
         <div className={styles.skillsTop}>
           <div className={styles.top}>

@@ -1,7 +1,7 @@
 import styles from "./conclusion.module.css";
 export default function conclusion() {
   return (
-    <footer className={styles.conclusion}>
+    <footer id="contact" className={styles.conclusion}>
       <div className={styles.container}>
         <div className={styles.heading}>
           <span>Start a conversation</span>

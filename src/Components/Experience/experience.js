@@ -16,7 +16,9 @@ export default function Experience() {
           <div className={styles.experienceList}>
             {experience.map((item, index) => (
               <article className={styles.experienceItem} key={index}>
-                <span className={styles.time}>{item.time}</span>
+                <span
+                  className={styles.time}
+                >{`${item.startTime} - ${item.endTime || "Present"}`}</span>
 
                 <h3>{item.designation}</h3>
 
@@ -41,10 +43,12 @@ export default function Experience() {
             {education.map((item, index) => (
               <article className={styles.educationItem} key={index}>
                 <div className={styles.degreeBadge}>
-                  {item.degree.includes("Master") ? "MCA" : "BCA"}
+                  {item.qualification.includes("Master") ? "MCA" : "BCA"}
                 </div>
 
-                <span className={styles.educationYear}>{item.year}</span>
+                <span className={styles.educationYear}>
+                  {`${item.startTime} - ${item.endTime || "Present"}`}
+                </span>
 
                 <h3>{item.degree}</h3>
 
