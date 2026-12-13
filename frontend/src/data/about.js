@@ -16,6 +16,7 @@ export const about = {
     text: "More about how I work",
     href: "#projects",
   },
+
   statistics: [
     {
       number: "1.7",

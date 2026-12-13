@@ -4,7 +4,6 @@ import { about } from "../../data/about";
 export default function About() {
   return (
     <section id="about" className={styles.about}>
-      {/* About Container */}
       <div className={styles.aboutContainer}>
         {/* About Left Section */}
         <div className={styles.aboutLeft}>
@@ -18,11 +17,13 @@ export default function About() {
         {/* About Right Section */}
         <div className={styles.aboutRight}>
           <h3>{about.description}</h3>
+
           <div className={styles.paragraph1}>
-            <h3>{about.paragraph1}</h3>
+            <p>{about.paragraph1}</p>
           </div>
+
           <div className={styles.paragraph1}>
-            <h3>{about.paragraph2}</h3>
+            <p>{about.paragraph2}</p>
           </div>
 
           <a href={about.link.href} className={styles.link}>
@@ -30,7 +31,7 @@ export default function About() {
           </a>
         </div>
 
-        {/* Statistics Card Section */}
+        {/* Statistics Cards */}
         <div className={styles.cardContainer}>
           {about.statistics.map((item, index) => (
             <div className={styles.cardDetails} key={index}>
