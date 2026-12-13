@@ -2,6 +2,11 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const projectRoutes = require("./router/projectRoutes.js");
+const aboutRoutes = require("./router/aboutRoutes.js");
+const skillsRoutes = require("./router/skillRoutes.js");
+const experienceRoutes = require("./router/experienceRoutes.js");
+const educationRoutes = require("./router/educationRoutes.js");
+const socialLinkRoutes = require("./router/socialLinkRoutes.js");
 
 const app = express();
 const PORT = 3001;
@@ -21,6 +26,11 @@ mongoose
   });
 
 app.use("/api/v1/projects", projectRoutes);
+app.use("/api/v1/about", aboutRoutes);
+app.use("/api/v1/skills", skillsRoutes);
+app.use("/api/v1/experience", experienceRoutes);
+app.use("/api/v1/education", educationRoutes);
+app.use("/api/v1/socialLinks", socialLinkRoutes);
 
 // Home route
 app.get("/", (req, res) => {
