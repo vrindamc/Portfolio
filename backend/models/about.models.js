@@ -4,19 +4,19 @@ const aboutSchema = new mongoose.Schema(
   {
     experience: {
       type: Number,
-      required: "true",
+      required: true,
     },
     projects: {
       type: Number,
-      required: "true",
+      required: true,
     },
     technologiesLearned: {
       type: Number,
-      required: "true",
+      required: true,
     },
     personalProjects: {
       type: Number,
-      required: "true",
+      required: true,
     },
     contact: {
       email: {
@@ -30,10 +30,22 @@ const aboutSchema = new mongoose.Schema(
     },
     socialLinks: [
       {
-        name: { type: String, required: true },
-        link: { type: String, required: true },
+        name: {
+          type: String,
+          required: true,
+        },
+        link: {
+          type: String,
+          required: true,
+        },
       },
     ],
+    hero: {
+      isAvailable: {
+        type: Boolean,
+        default: true,
+      },
+    },
   },
   {
     timestamps: true,

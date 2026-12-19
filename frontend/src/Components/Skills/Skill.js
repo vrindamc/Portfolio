@@ -1,7 +1,23 @@
 import styles from "./Skills.module.css";
-import { skillGroups } from "../../data/skills";
+import { skillGroups as staticSkills } from "../../data/skills";
 
-export default function Skill() {
+export default async function Skill() {
+  let skills = staticSkills || [];
+  try {
+    const response = await fetch("http://localhost:3001/api/v1/skills", {
+      cache: "no-store",
+    });
+    if (!response.ok) {
+      throw new Error("Failed to fetch skills");
+    }
+    const data = await response.json();
+
+    console.log("Skills API Response:", data);
+    skills = Array.isArray(data) ? data : data.skills || [];
+  } catch (error) {
+    console.error("Error fetching skills:", error);
+  }
+
   return (
     <section id="skills" className={styles.skills}>
       <div className={styles.container}>
@@ -19,8 +35,11 @@ export default function Skill() {
         </div>
 
         <div className={styles.skillsBottom}>
-          {skillGroups.map((group, index) => (
-            <article className={styles.skillsBox} key={group.title}>
+          {skills.map((group, index) => (
+            <article
+              className={styles.skillsBox}
+              key={group._id || group.title || index}
+            >
               <div className={styles.skillsHeader}>
                 <span className={styles.skillsNumber}>
                   {String(index + 1).padStart(2, "0")}
@@ -32,7 +51,7 @@ export default function Skill() {
               <h3 className={styles.title}>{group.title}</h3>
               <p className={styles.description}>{group.description}</p>
               <div className={styles.tools}>
-                {group.tools.map((tool) => (
+                {(group.tools || []).map((tool) => (
                   <span className={styles.tool} key={tool}>
                     {tool}
                   </span>

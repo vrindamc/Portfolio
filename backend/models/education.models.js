@@ -3,29 +3,29 @@ const mongoose = require("mongoose");
 const educationSchema = new mongoose.Schema(
   {
     qualification: {
-      type: "string",
-      required: "true",
+      type: String,
+      required: true,
     },
     startTime: {
-      type: "string",
-      required: "true",
+      type: String,
+      required: true,
     },
     endTime: {
-      type: "string",
-      required: "true",
+      type: String,
+      required: true,
     },
 
     institution: {
-      type: "string",
-      required: "true",
+      type: String,
+      required: true,
     },
     place: {
-      type: "string",
-      required: "true",
+      type: String,
+      required: true,
     },
     description: {
-      type: "string",
-      required: "true",
+      type: String,
+      required: true,
     },
   },
   {

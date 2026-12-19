@@ -6,7 +6,7 @@ const getSocialLink = async (_req, res) => {
     res.status(200).json(socialLink);
   } catch (error) {
     res.status(500).json({
-      messages: error.messages,
+      messages: error.message,
     });
   }
 };

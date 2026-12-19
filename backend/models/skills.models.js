@@ -2,9 +2,17 @@ const mongoose = require("mongoose");
 
 const skillsSchema = new mongoose.Schema(
   {
-    skills: {
-      type: ["string"],
-      required: "true",
+    title: {
+      type: String,
+      required: true,
+    },
+    description: {
+      type: String,
+      required: true,
+    },
+    tools: {
+      type: [String],
+      required: true,
     },
   },
   {

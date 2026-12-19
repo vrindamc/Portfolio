@@ -1,7 +1,35 @@
 import styles from "./Platforms.module.css";
-import { socialLinks } from "../../data/platforms";
+import { socialLinks as staticPlatforms } from "../../data/platforms";
 
-export default function Platform() {
+export default async function Platform() {
+  // Step 1: Initialize with static data
+  let socialLinks = staticPlatforms || [];
+
+  try {
+    // Step 2: Fetch data from backend
+    const response = await fetch("http://localhost:3001/api/v1/socialLinks", {
+      cache: "no-store",
+    });
+
+    // Step 3: Check API response
+    if (!response.ok) {
+      throw new Error("Failed to fetch social links");
+    }
+
+    // Step 4: Convert response into JSON
+    const data = await response.json();
+
+    console.log("Platforms API Response:", data);
+
+    // Step 5: Update social links
+    socialLinks = Array.isArray(data)
+      ? data
+      : data.socialLink || data.socialLinks || [];
+  } catch (error) {
+    console.error("Error fetching social links:", error);
+  }
+
+  // Step 6: Display UI
   return (
     <section className={styles.platform}>
       <div className={styles.container}>
@@ -21,9 +49,9 @@ export default function Platform() {
         </div>
 
         <div className={styles.medias}>
-          {socialLinks.map((item) => (
+          {socialLinks.map((item, index) => (
             <a
-              key={item.id}
+              key={item._id || item.id || index}
               href={item.link}
               target="_blank"
               rel="noopener noreferrer"

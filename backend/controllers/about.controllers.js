@@ -24,8 +24,32 @@ const createAbout = async (req, res) => {
     });
   }
 };
+const updateAbout = async (req, res) => {
+  try {
+    const about = await About.findOneAndUpdate({}, req.body, {
+      new: true,
+      runValidators: true,
+    });
+
+    if (!about) {
+      return res.status(404).json({
+        message: "About data not found",
+      });
+    }
+
+    res.status(200).json({
+      message: "About data updated successfully",
+      about,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
 
 module.exports = {
   getAbout,
   createAbout,
+  updateAbout,
 };

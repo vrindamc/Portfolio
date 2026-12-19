@@ -1,11 +1,27 @@
 import styles from "./Projects.module.css";
-import { projects } from "../../data/projects";
 
-export default function Projects() {
+export default async function Projects() {
+  let projects = [];
+
+  try {
+    const response = await fetch("http://localhost:3001/api/v1/projects", {
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch projects");
+    }
+
+    const data = await response.json();
+
+    projects = Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error("Error fetching projects:", error);
+  }
+
   return (
     <section id="work" className={styles.project}>
       <div className={styles.projectContainer}>
-        {/* Heading */}
         <div className={styles.projectsHeading}>
           <div>
             <span className={styles.headingLabel}>SELECTED WORK</span>
@@ -24,12 +40,13 @@ export default function Projects() {
           </p>
         </div>
 
-        {/* Project Cards */}
         <div className={styles.projectCards}>
           {projects.map((project) => (
             <article
-              className={`${styles.projectCard} ${styles[`card${project.number}`]}`}
-              key={project.number}
+              className={`${styles.projectCard} ${
+                styles[`card${project.number}`] || ""
+              }`}
+              key={project._id || project.number}
             >
               <div className={styles.projectNumber}>{project.number}</div>
 
@@ -39,14 +56,12 @@ export default function Projects() {
 
               <p>{project.description}</p>
 
-              {/* Technologies */}
               <div className={styles.technologies}>
-                {project.technologies.map((technology) => (
+                {project.technologies?.map((technology) => (
                   <span key={technology}>{technology}</span>
                 ))}
               </div>
 
-              {/* Metrics */}
               <div className={styles.metrics}>
                 <strong>{project.metric}</strong>
                 <span>{project.metricLabel}</span>

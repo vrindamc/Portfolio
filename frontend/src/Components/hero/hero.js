@@ -1,38 +1,59 @@
-// "use client";
-
-// import { useState } from "react";
 import styles from "./hero.module.css";
-import { hero } from "../../data/hero";
+import { hero as staticHero } from "../../data/hero";
 
-export default function Hero() {
-  // const [isAvailable] = useState(hero.isAvailable);
+export default async function Hero() {
+  let aboutData = {};
+
+  try {
+    const response = await fetch("http://localhost:3001/api/v1/about", {
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch About data");
+    }
+
+    const data = await response.json();
+
+    console.log("About API Response:", data);
+
+    aboutData = Array.isArray(data) ? data[0] || {} : data;
+  } catch (error) {
+    console.error("Error fetching About data:", error);
+  }
+
+  // Use backend availability and retain all other frontend data.
+  const heroData = {
+    ...staticHero,
+    isAvailable: aboutData?.hero?.isAvailable ?? staticHero.isAvailable,
+  };
 
   return (
     <section id="hero" className={styles.hero}>
       <div className={styles.homeContainer}>
-        {/* Availability Dropdown */}
-        {/* Availability Dropdown */}
+        {/* Availability */}
         <div className={styles.availability}>
           <span
             className={`${styles.availabilityIndicator} ${
-              hero.isAvailable ? styles.active : styles.inActive
+              heroData.isAvailable === true ? styles.active : styles.inActive
             }`}
           ></span>
 
           <span className={styles.availabilityText}>
-            {hero.isAvailable
-              ? hero.availability.available
-              : hero.availability.working}
+            {heroData.isAvailable === true
+              ? "Available for new Opportunities"
+              : "Currently working"}
           </span>
         </div>
+
         {/* Heading and Description */}
         <div className={styles.headCard}>
           <h1 className={styles.heading}>
-            I build reliable software of
+            I build reliable software for
             <span className={styles.highlight}> real people</span>
           </h1>
 
-          <p>{hero.description}</p>
+          <p>{heroData.description}</p>
         </div>
 
         {/* Buttons */}
@@ -48,33 +69,30 @@ export default function Hero() {
 
         {/* Details */}
         <div className={styles.homeDetails}>
-          <ul className={styles.homeDetails}>
-            <li className={styles.detailItem}>{hero.country}</li>
-
-            <li className={styles.detailItem}>{hero.experience}</li>
-            <li className={styles.detailItem}>{hero.available}</li>
+          <ul>
+            <li className={styles.detailItem}>{heroData.country}</li>
+            <li className={styles.detailItem}>{heroData.experience}</li>
+            <li className={styles.detailItem}>{heroData.available}</li>
           </ul>
         </div>
 
         {/* Code Box */}
         <div className={styles.square}>
           <div className={styles.codeCard}>
-            {/* Code Header */}
             <div className={styles.codeHeader}>
               <span className={`${styles.codeDot} ${styles.red}`}></span>
               <span className={`${styles.codeDot} ${styles.yellow}`}></span>
               <span className={`${styles.codeDot} ${styles.green}`}></span>
 
               <span className={styles.developerTitle}>
-                {hero.developer.fileName}
+                {heroData.developer.fileName}
               </span>
 
               <span className={styles.codeLanguage}>
-                {hero.developer.language}
+                {heroData.developer.language}
               </span>
             </div>
 
-            {/* Code Content */}
             <div className={styles.codeContent}>
               <p>
                 <span className={styles.codeBlue}>const</span> developer = {"{"}
@@ -83,7 +101,7 @@ export default function Hero() {
               <p className={styles.indent}>
                 name:{" "}
                 <span className={styles.codeGreen}>
-                  "{hero.developer.name}"
+                  {heroData.developer.name}
                 </span>
                 ,
               </p>
@@ -91,16 +109,16 @@ export default function Hero() {
               <p className={styles.indent}>
                 role:{" "}
                 <span className={styles.codeGreen}>
-                  "{hero.developer.role}"
+                  {heroData.developer.role}
                 </span>
                 ,
               </p>
 
               <p className={styles.indent}>focus: [</p>
 
-              {hero.developer.focus.map((item, index) => (
+              {(heroData.developer.focus || []).map((item, index) => (
                 <p className={styles.indent2} key={index}>
-                  <span className={styles.codeGreen}>"{item}"</span>,
+                  <span className={styles.codeGreen}>{item}</span>,
                 </p>
               ))}
 
@@ -118,7 +136,6 @@ export default function Hero() {
               </p>
 
               <p className={styles.indent}>{"}"}</p>
-
               <p>{"}"}</p>
             </div>
           </div>
