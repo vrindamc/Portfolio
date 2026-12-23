@@ -3,7 +3,7 @@ const About = require("../models/about.models.js");
 const getAbout = async (_req, res) => {
   try {
     const about = await About.find();
-    res.status(200).json(about);
+    res.status(200).json(about[0]);
   } catch (error) {
     res.status(500).json({
       messages: error.message,

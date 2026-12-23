@@ -30,7 +30,19 @@ const aboutSchema = new mongoose.Schema(
     },
     socialLinks: [
       {
+        id: {
+          type: Number,
+          required: true,
+        },
         name: {
+          type: String,
+          required: true,
+        },
+        description: {
+          type: String,
+          required: true,
+        },
+        icon: {
           type: String,
           required: true,
         },
@@ -40,11 +52,9 @@ const aboutSchema = new mongoose.Schema(
         },
       },
     ],
-    hero: {
-      isAvailable: {
-        type: Boolean,
-        default: true,
-      },
+    isAvailable: {
+      type: Boolean,
+      default: true,
     },
   },
   {
