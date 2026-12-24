@@ -13,7 +13,6 @@ export default async function Projects() {
     }
 
     const data = await response.json();
-
     projects = Array.isArray(data) ? data : [];
   } catch (error) {
     console.error("Error fetching projects:", error);
@@ -33,22 +32,22 @@ export default async function Projects() {
           </div>
 
           <p className={styles.projectIntro}>
-            <span>
-              A few products where I helped turn complex challenges into
-            </span>
-            <span> simple, dependable experiences.</span>
+            A few products where I helped turn complex challenges into simple,
+            dependable experiences.
           </p>
         </div>
 
         <div className={styles.projectCards}>
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <article
               className={`${styles.projectCard} ${
-                styles[`card${project.number}`] || ""
+                styles[`card${(index % 3) + 1}`] || ""
               }`}
-              key={project._id || project.number}
+              key={project._id || project.number || index}
             >
-              <div className={styles.projectNumber}>{project.number}</div>
+              <div className={styles.projectNumber}>
+                {String(project.number ?? index + 1).padStart(2, "0")}
+              </div>
 
               <div className={styles.logoIcon}>{"</>"}</div>
 

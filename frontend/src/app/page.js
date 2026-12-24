@@ -6,18 +6,20 @@ import Skills from "../Components/Skills/Skill.js";
 import Experience from "../Components/Experience/experience.js";
 import Platform from "../Components/Platforms/platforms.js";
 import Conclusion from "../Components/Conclusion/conclusion.js";
+import { aboutService } from "../services/about.service";
 
-export default function Home() {
+export default async function Home() {
+  const aboutData = await aboutService();
   return (
     <main>
       <Navbar />
-      <Hero />
+      <Hero aboutData={aboutData} />
       <Projects />
-      <About />
+      <About about={aboutData} />
       <Skills />
       <Experience />
-      <Platform />
-      <Conclusion />
+      <Platform aboutData={aboutData} />
+      <Conclusion contacts={aboutData} />
     </main>
   );
 }

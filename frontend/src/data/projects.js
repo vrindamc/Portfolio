@@ -4,6 +4,7 @@ export const projects = [
     title: "Portfolio Website",
     description:
       "A modern personal portfolio showcasing projects, technical skills and professional experience.",
+
     technologies: [
       "React",
       "Javascript",

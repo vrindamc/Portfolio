@@ -1,32 +1,9 @@
+import { mapAboutToHero } from "../../utils/map";
 import styles from "./hero.module.css";
-import { hero as staticHero } from "../../data/hero";
 
-export default async function Hero() {
-  let aboutData = {};
-
-  try {
-    const response = await fetch("http://localhost:3001/api/v1/about", {
-      cache: "no-store",
-    });
-
-    if (!response.ok) {
-      throw new Error("Failed to fetch About data");
-    }
-
-    const data = await response.json();
-
-    console.log("About API Response:", data);
-
-    aboutData = Array.isArray(data) ? data[0] || {} : data;
-  } catch (error) {
-    console.error("Error fetching About data:", error);
-  }
-
+export default async function Hero({ aboutData }) {
   // Use backend availability and retain all other frontend data.
-  const heroData = {
-    ...staticHero,
-    isAvailable: aboutData?.hero?.isAvailable ?? staticHero.isAvailable,
-  };
+  const heroData = mapAboutToHero(aboutData);
 
   return (
     <section id="hero" className={styles.hero}>
@@ -50,7 +27,7 @@ export default async function Hero() {
         <div className={styles.headCard}>
           <h1 className={styles.heading}>
             I build reliable software for
-            <span className={styles.highlight}> real people</span>
+            <span className={styles.highlight}>real people</span>
           </h1>
 
           <p>{heroData.description}</p>
@@ -71,7 +48,9 @@ export default async function Hero() {
         <div className={styles.homeDetails}>
           <ul>
             <li className={styles.detailItem}>{heroData.country}</li>
-            <li className={styles.detailItem}>{heroData.experience}</li>
+            <li className={styles.detailItem}>
+              {`${heroData.experience} years experience`}
+            </li>
             <li className={styles.detailItem}>{heroData.available}</li>
           </ul>
         </div>
@@ -101,7 +80,7 @@ export default async function Hero() {
               <p className={styles.indent}>
                 name:{" "}
                 <span className={styles.codeGreen}>
-                  {heroData.developer.name}
+                  "{heroData.developer.name}"
                 </span>
                 ,
               </p>
@@ -109,7 +88,7 @@ export default async function Hero() {
               <p className={styles.indent}>
                 role:{" "}
                 <span className={styles.codeGreen}>
-                  {heroData.developer.role}
+                  "{heroData.developer.role}"
                 </span>
                 ,
               </p>
@@ -118,7 +97,7 @@ export default async function Hero() {
 
               {(heroData.developer.focus || []).map((item, index) => (
                 <p className={styles.indent2} key={index}>
-                  <span className={styles.codeGreen}>{item}</span>,
+                  <span className={styles.codeGreen}>"{item}"</span>,
                 </p>
               ))}
 
