@@ -12,11 +12,7 @@ const app = express();
 const PORT = process.envPORT || 3001;
 
 // Middleware
-app.use(
-  cors({
-    origin: ["http://localhost:3000", process.env.FRONTEND_URL].filter(Boolean),
-  }),
-);
+app.use(cors());
 app.use(express.json());
 
 // MongoDB Connection

@@ -4,9 +4,12 @@ import { skillGroups as staticSkills } from "../../data/skills";
 export default async function Skill() {
   let skills = staticSkills || [];
   try {
-    const response = await fetch("http://localhost:3001/api/v1/skills", {
-      cache: "no-store",
-    });
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/skills`,
+      {
+        cache: "no-store",
+      },
+    );
     if (!response.ok) {
       throw new Error("Failed to fetch skills");
     }

@@ -10,10 +10,10 @@ export default async function Experience() {
   try {
     // PART 2: Fetch both APIs simultaneously
     const [experienceResponse, educationResponse] = await Promise.all([
-      fetch("http://localhost:3001/api/v1/experience", {
+      fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/experience`, {
         cache: "no-store",
       }),
-      fetch("http://localhost:3001/api/v1/education", {
+      fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/education`, {
         cache: "no-store",
       }),
     ]);

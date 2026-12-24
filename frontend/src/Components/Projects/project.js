@@ -4,16 +4,25 @@ export default async function Projects() {
   let projects = [];
 
   try {
-    const response = await fetch("http://localhost:3001/api/v1/projects", {
-      cache: "no-store",
-    });
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/projects`,
+      {
+        cache: "no-store",
+      },
+    );
 
     if (!response.ok) {
-      throw new Error("Failed to fetch projects");
+      throw new Error(`Failed to fetch projects: ${response.status}`);
     }
 
     const data = await response.json();
-    projects = Array.isArray(data) ? data : [];
+
+    // Supports both array and { data: [...] } responses
+    projects = Array.isArray(data)
+      ? data
+      : Array.isArray(data.data)
+        ? data.data
+        : [];
   } catch (error) {
     console.error("Error fetching projects:", error);
   }
@@ -56,9 +65,10 @@ export default async function Projects() {
               <p>{project.description}</p>
 
               <div className={styles.technologies}>
-                {project.technologies?.map((technology) => (
-                  <span key={technology}>{technology}</span>
-                ))}
+                {Array.isArray(project.technologies) &&
+                  project.technologies.map((technology) => (
+                    <span key={technology}>{technology}</span>
+                  ))}
               </div>
 
               <div className={styles.metrics}>
